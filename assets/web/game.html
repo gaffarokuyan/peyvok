@@ -271,6 +271,15 @@ body.r1 .ribbon{color:var(--sa-hi);background:linear-gradient(180deg,#4a41b0,#2f
 .pview .post{width:100%;animation:postIn .6s cubic-bezier(.3,1.5,.5,1) both}
 .pview .post canvas{aspect-ratio:4/5;max-height:52vh}
 .pview .btn3d{min-width:220px}
+
+/* polish pass: focus + craft */
+.map::before{content:"";position:absolute;inset:-10px -30px;background:radial-gradient(60% 52% at 50% 52%,rgba(16,10,50,.42),rgba(16,10,50,0) 100%);pointer-events:none}
+.wheel::before{content:"";position:absolute;inset:9px;border-radius:50%;border:2px dashed rgba(24,18,63,.09)}
+.wheel::after{content:"";position:absolute;inset:-8px;border-radius:50%;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg,var(--em) 0 3deg,transparent 3deg 15deg);-webkit-mask:radial-gradient(circle,transparent calc(50% - 4px),#000 calc(50% - 3px),#000 50%,transparent calc(50% + 1px));mask:radial-gradient(circle,transparent calc(50% - 4px),#000 calc(50% - 3px),#000 50%,transparent calc(50% + 1px));opacity:.85}
+.done::before{content:"";position:fixed;inset:0;background:radial-gradient(80% 60% at 50% 40%,rgba(16,10,50,.35),rgba(16,10,50,.72));z-index:-1}
+.banner .ribbon{box-shadow:0 5px 0 var(--sa-deep),0 0 0 6px rgba(255,255,255,.18),0 14px 30px rgba(10,6,40,.45),inset 0 2px 0 rgba(255,255,255,.7)}
+.stars svg{filter:drop-shadow(0 4px 0 rgba(0,0,0,.25)) drop-shadow(0 0 14px rgba(255,200,60,.55))}
 </style>
 <canvas id="scene"></canvas>
 
