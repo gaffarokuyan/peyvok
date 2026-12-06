@@ -719,7 +719,7 @@ function renderMap(){
   pts.forEach(([x,y],k)=>{const si=ids[k],st=done||si<cur?"done":si===cur?"cur":"lock",left=x<W/2,nm=SCENES[si].n;
     if(st==="cur"){o+=`<circle cx="${x}" cy="${y}" r="44" fill="#ffd768" opacity=".25"><animate attributeName="r" values="38;48;38" dur="2.4s" repeatCount="indefinite"/></circle>
       <circle cx="${x}" cy="${y+5}" r="33" fill="#c97a00"/><circle cx="${x}" cy="${y}" r="33" fill="url(#mg)" stroke="#fff" stroke-width="4"/>
-      <text x="${x}" y="${y+11}" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="30" fill="#18123f">${si+1}</text>
+      <text x="${x}" y="${y+11}" text-anchor="middle" font-family="'Baloo 2'" font-weight="800" font-size="30" fill="#18123f">${si+1}</text>
       <g transform="translate(${x} ${y-50})"><path d="M0 18C-13 4-13-9 0-9S13 4 0 18Z" fill="#ff5b4a" stroke="#fff" stroke-width="2.5"/><circle cy="-1" r="4.5" fill="#fff"/></g>`}
     else if(st==="done"){o+=`<circle cx="${x}" cy="${y+4}" r="23" fill="#0a7a4b"/><circle cx="${x}" cy="${y}" r="23" fill="url(#eg)" stroke="#fff" stroke-width="3"/><path d="M${x-9} ${y+1}l6 6 12-13" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`}
     else{o+=`<circle cx="${x}" cy="${y}" r="21" fill="rgba(18,13,52,.82)" stroke="rgba(255,255,255,.55)" stroke-width="2.5"/><g transform="translate(${x-9} ${y-10}) scale(.75)" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></g>`}
