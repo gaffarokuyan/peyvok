@@ -244,6 +244,23 @@ canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 }
 @media (prefers-reduced-motion: reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
 
+
+/* level word list: kilim band + word tiles */
+.card.wl{padding:0;overflow:hidden;max-width:370px}
+.card.wl::before{content:"";display:block;height:16px;
+  background:linear-gradient(135deg,var(--co) 25%,transparent 25%) -8px 0/16px 16px,linear-gradient(225deg,var(--co) 25%,transparent 25%) -8px 0/16px 16px,
+  linear-gradient(315deg,var(--sa) 25%,transparent 25%) 0 0/16px 16px,linear-gradient(45deg,var(--sa) 25%,transparent 25%) 0 0/16px 16px,var(--em-deep)}
+.wlh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px 10px}
+.wlh span{font:900 .72rem/1 var(--font-b);letter-spacing:.2em;text-transform:uppercase;color:#7d76a3}
+.wlh em{font-style:normal;font:800 .95rem/1 var(--font-d);background:var(--ink);color:#fff;min-width:28px;height:28px;padding-top:2px;border-radius:999px;display:grid;place-items:center}
+.card.wl .r{gap:14px;padding:12px 20px;border-top:1.5px solid var(--line);animation:rowIn .45s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(.35s + var(--d)*.1s)}
+@keyframes rowIn{from{opacity:0;transform:translateX(-16px)}}
+.tw{display:flex;gap:4px;flex:none}
+.tw i{font-style:normal;width:33px;height:37px;border-radius:9px;display:grid;place-items:center;font:800 1.35rem/1 var(--font-d);padding-top:4px;color:#fff;text-transform:uppercase;
+  background:linear-gradient(180deg,var(--em-hi),var(--em) 55%,#0f9f62);box-shadow:0 3px 0 var(--em-deep),inset 0 1.5px 0 rgba(255,255,255,.45)}
+.tw.long i{width:27px;height:32px;font-size:1.12rem;border-radius:8px}
+.card.wl .r span{font:800 1.06rem/1.25 var(--font-b);color:var(--ink);text-align:right}
+.bn{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px 14px;background:#fff4d6;border-top:1.5px solid var(--line);font:900 .9rem/1 var(--font-b);color:var(--sa-deep);letter-spacing:.04em}
 </style>
 <canvas id="scene"></canvas>
 
@@ -772,7 +789,10 @@ function openDone(reward,stars,card){
   $("#stars").innerHTML=[0,1,2].map(k=>star(k<stars,k)).join("");
   $("#dT").textContent=last?t.fin:t.done;$("#dR").textContent=reward;
   if(card>=0){$("#doneBody").innerHTML=postHTML(card,true);const c=$("#doneBody canvas");requestAnimationFrame(()=>miniScene(c,card));setTimeout(()=>SFX.card(),700)}
-  else $("#doneBody").innerHTML=`<div class="card">`+`<div class="t">${t.gl}</div>`+lv.w.map(w=>`<div class="r"><b>${w[0]}</b><span>${w[1]}</span></div>`).join("")+`</div>`;
+  else{const bn=bonusSet?bonusSet.size:0;
+    $("#doneBody").innerHTML=`<div class="card wl"><div class="wlh"><span>${t.gl}</span><em>${lv.w.length}</em></div>`+
+    lv.w.map((w,k)=>`<div class="r" style="--d:${k}"><div class="tw${w[0].length>5?" long":""}">${[...w[0]].map(ch=>`<i>${ch}</i>`).join("")}</div><span>${w[1]}</span></div>`).join("")+
+    (bn?`<div class="bn"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg>${t.bonus} ×${bn}</div>`:"")+`</div>`}
   $("#nextBtn").textContent=last?t.reset.toUpperCase():t.next.toUpperCase();
   setTimeout(()=>flyCoins(reward),900);
 }
