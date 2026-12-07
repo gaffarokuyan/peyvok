@@ -52,6 +52,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
   font:800 1.5rem/1 var(--font-d);letter-spacing:.04em;text-transform:uppercase;transition:transform .08s,box-shadow .08s}
 .btn3d:active{transform:translateY(5px);box-shadow:0 1px 0 var(--sa-deep),0 4px 10px rgba(10,6,40,.3),inset 0 2px 0 rgba(255,255,255,.75)}
 .btn3d:disabled{filter:grayscale(.7) brightness(.85)}
+#playBtn,#nextBtn{color:#ffd36b;text-shadow:0 1px 0 rgba(0,0,0,.6),0 0 14px rgba(255,200,90,.25);
+  background:linear-gradient(180deg,#3a3a3a 0%,#1c1c1c 48%,#0b0b0b 100%);
+  box-shadow:0 0 0 2px #c9952e,0 6px 0 #000,0 7px 0 1px #8a6418,0 14px 24px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,230,160,.22),inset 0 -2px 0 rgba(0,0,0,.5)}
+#playBtn:active,#nextBtn:active{box-shadow:0 0 0 2px #c9952e,0 1px 0 #000,0 4px 10px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,230,160,.22)}
 
 /* ---------- home ---------- */
 .logo{margin-top:3.5vh;display:flex;flex-direction:column;align-items:center;gap:8px}
@@ -736,8 +740,6 @@ function renderMap(){
   const ci=ids.indexOf(cur),inLvl=S.lvl%10;
   let o=`<defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe28a"/><stop offset=".5" stop-color="#ffb61e"/><stop offset="1" stop-color="#ffa300"/></linearGradient>
   <linearGradient id="eg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fe39a"/><stop offset="1" stop-color="#14b871"/></linearGradient></defs>`;
-  o+=`<path d="${d}" fill="none" stroke="rgba(18,13,52,.55)" stroke-width="18" stroke-linecap="round"/>`;
-  o+=`<path d="${d}" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.1 14"/>`;
   pts.forEach(([x,y],k)=>{const si=ids[k],st=done||si<cur?"done":si===cur?"cur":"lock",left=x<W/2,nm=SCENES[si].n;
     o+=`<g class="mn" data-si="${si}" data-st="${st}">`;
     if(st==="cur"){o+=`<circle cx="${x}" cy="${y}" r="44" fill="#ffd768" opacity=".25"><animate attributeName="r" values="38;48;38" dur="2.4s" repeatCount="indefinite"/></circle>
