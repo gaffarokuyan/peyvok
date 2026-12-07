@@ -81,7 +81,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .cardBtn:active{transform:translateY(2px)}
 .badge{position:absolute;top:-7px;right:-7px;min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:var(--co);color:#fff;font:900 .78rem/24px var(--font-b);text-align:center;box-shadow:0 2px 0 var(--co-deep),0 0 0 3px #1a1450}
 .badge[hidden]{display:none}
-.spinBtn{width:66px;height:66px;border-radius:20px;background:linear-gradient(180deg,#3a3a3a 0%,#1c1c1c 48%,#0b0b0b 100%)!important;
+.spinBtn{width:62px;height:62px;border-radius:20px;background:linear-gradient(180deg,#3a3a3a 0%,#1c1c1c 48%,#0b0b0b 100%)!important;
   box-shadow:0 0 0 2px #c9952e,0 6px 0 #000,0 7px 0 1px #8a6418,0 14px 24px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,230,160,.22)!important;overflow:visible}
 .spinBtn svg{width:50px!important;height:50px!important;overflow:visible;filter:drop-shadow(0 2px 2px rgba(0,0,0,.6))}
 .spinBtn .wh{transform-origin:0 0}
@@ -89,8 +89,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @keyframes whs{0%,55%{transform:rotate(0)}85%,100%{transform:rotate(720deg)}}
 .spinBtn.ready::before{content:"";position:absolute;inset:-6px;border-radius:24px;background:radial-gradient(closest-side,rgba(255,200,80,.45),transparent);z-index:-1;animation:pulse 1.8s ease-in-out infinite}
 .spinBtn:active{transform:translateY(5px);box-shadow:0 0 0 2px #c9952e,0 1px 0 #000,inset 0 2px 0 rgba(255,230,160,.22)!important}
-#spinCol{gap:14px}#spinCol small{color:#ffd36b;font-size:.68rem;text-shadow:0 1px 0 #000,0 0 8px rgba(0,0,0,.6)}
-.spinBtn .badge{display:none;top:-9px;right:-9px;box-shadow:0 2px 0 var(--co-deep),0 0 0 2px #ffd36b}
+#spinCol{position:relative;gap:0}#spinCol small{position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);pointer-events:none;color:#ffd36b;font-size:.6rem;letter-spacing:.14em;padding:4px 9px 3px;border-radius:8px;background:linear-gradient(180deg,#2a2a2a,#0b0b0b);box-shadow:0 0 0 1.5px #c9952e,0 3px 6px rgba(0,0,0,.5);text-shadow:none;white-space:nowrap}
+.spinBtn .badge{display:none;top:-8px;right:-8px;min-width:22px;height:22px;font:900 .8rem/22px var(--font-b);padding:0 6px;background:linear-gradient(180deg,#ff7a63,#e2382a);box-shadow:0 0 0 2px #ffd36b,0 3px 6px rgba(0,0,0,.45)}
 .spinBtn.ready .badge{display:block;animation:pulse 1.4s ease-in-out infinite}
 
 @keyframes wob{0%,80%,100%{transform:none}85%{transform:rotate(-10deg)}90%{transform:rotate(8deg)}95%{transform:rotate(-4deg)}}
@@ -990,14 +990,14 @@ async function doSpin(){if(spinning||spinLeft()<=0)return;initAudio();
 function updFH(){const p=$(".price");if(!p)return;const f=S.freeHints||0;p.innerHTML=f>0?`💡 ${f}`:`<i></i>100`;p.classList.toggle("free",f>0)}
 function updSpinBadge(){const b=$("#spinBtn");if(b)b.classList.toggle("ready",spinLeft()>0&&spinFree())}
 (function(){const row=$("#spinCol");if(!row)return;const b=document.createElement("button");b.className="cardBtn glass spinBtn";b.id="spinBtn";b.setAttribute("aria-label","Wheel");
-  b.innerHTML=`<svg viewBox="-24 -26 48 50"><defs><radialGradient id="whub"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#d99a22"/></radialGradient><linearGradient id="wrim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".5" stop-color="#e0a93a"/><stop offset="1" stop-color="#8a5a10"/></linearGradient></defs>
+  b.innerHTML=`<svg viewBox="-24 -26 48 50"><defs><radialGradient id="whub"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#d99a22"/></radialGradient><radialGradient id="wgl" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient><linearGradient id="wrim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".5" stop-color="#e0a93a"/><stop offset="1" stop-color="#8a5a10"/></linearGradient></defs>
   <circle r="21" fill="url(#wrim)"/><circle r="18.2" fill="#1a1208"/>
-  <g class="wh">${[0,1,2,3,4,5,6,7].map(i=>{const r=17,a0=(i*45-112.5)*Math.PI/180,a1=a0+Math.PI/4;return `<path d="M0 0L${r*Math.cos(a0)} ${r*Math.sin(a0)}A${r} ${r} 0 0 1 ${r*Math.cos(a1)} ${r*Math.sin(a1)}Z" fill="${SPIN_COL[i][0]}" stroke="#f6d27a" stroke-width=".6"/>`}).join("")}
-  <circle r="17" fill="url(#wsh)" opacity=".0"/></g>
+  <g class="wh">${[0,1,2,3,4,5,6,7].map(i=>{const r=17,a0=(i*45-112.5)*Math.PI/180,a1=a0+Math.PI/4;return `<path d="M0 0L${r*Math.cos(a0)} ${r*Math.sin(a0)}A${r} ${r} 0 0 1 ${r*Math.cos(a1)} ${r*Math.sin(a1)}Z" fill="${SPIN_COL[i][0]}" stroke="#f6d27a" stroke-width=".6"/>`}).join("")}</g>
+  <circle r="17" fill="url(#wgl)"/>
   ${[0,1,2,3,4,5,6,7].map(i=>{const a=(i*45-90)*Math.PI/180;return `<circle cx="${19.6*Math.cos(a)}" cy="${19.6*Math.sin(a)}" r="1.1" fill="#fff6d6"/>`}).join("")}
   <path d="M-12-12A17 17 0 0 1 12-12" stroke="#fff" stroke-opacity=".28" stroke-width="2" fill="none" stroke-linecap="round"/>
   <circle r="5" fill="url(#whub)" stroke="#6b4508" stroke-width="1"/>
-  <path d="M0-15.5L-4.6-24.5A4.6 4.6 0 0 1 4.6-24.5Z" fill="url(#wrim)" stroke="#5a3a06" stroke-width=".8" stroke-linejoin="round"/></svg><span class="badge">!</span>`;
+  <path d="M0-15.5L-4.6-24.5A4.6 4.6 0 0 1 4.6-24.5Z" fill="url(#wrim)" stroke="#5a3a06" stroke-width=".8" stroke-linejoin="round"/></svg><span class="badge">1</span>`;
   row.appendChild(b);const lb=document.createElement("small");lb.id="lSpin";lb.textContent=L().wheelL;row.appendChild(lb);b.addEventListener("click",()=>{SFX.tap();openSpin()});updSpinBadge();updFH()})();
 
 goHome();frame();if(spinFree()&&S.lvl>0)setTimeout(()=>{if($("#home").classList.contains("show")&&!$("#layer").innerHTML)openSpin(true)},900);
