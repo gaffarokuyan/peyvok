@@ -58,13 +58,17 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
   box-shadow:0 0 0 2px #c9952e,0 6px 0 #000,0 7px 0 1px #8a6418,0 14px 24px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,230,160,.22),inset 0 -2px 0 rgba(0,0,0,.5)}
 .btn3d:active{box-shadow:0 0 0 2px #c9952e,0 1px 0 #000,0 4px 10px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,230,160,.22)}
 
+#playBtn{overflow:hidden}
+#playBtn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,225,150,.28),transparent);transform:skewX(-18deg);animation:shine 3.8s ease-in-out 1.5s infinite;pointer-events:none}
+@keyframes shine{0%,70%{left:-60%}100%{left:130%}}
 /* ---------- home ---------- */
 .logo{margin-top:3.5vh;display:flex;flex-direction:column;align-items:center;gap:8px}
 .tiles{display:flex;gap:4px}
 .lt{width:min(11.5vw,48px);height:min(13vw,54px);border-radius:12px;display:grid;place-items:center;position:relative;
   font:800 min(8.6vw,36px)/1 var(--font-d);color:#fff;padding-top:3px;
   background:linear-gradient(180deg,var(--em-hi),var(--em) 55%,#0f9a5e);box-shadow:0 5px 0 var(--em-deep),0 10px 18px rgba(10,6,40,.35),inset 0 2px 0 rgba(255,255,255,.5);
-  animation:drop .6s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i)*70ms)}
+  animation:drop .6s cubic-bezier(.3,1.6,.5,1) both,wave 6s ease-in-out infinite;animation-delay:calc(var(--i)*70ms),calc(1.6s + var(--i)*85ms);cursor:pointer;-webkit-tap-highlight-color:transparent}
+@keyframes wave{0%,12%,100%{transform:none}4%{transform:translateY(-13px) scale(1.06)}8%{transform:translateY(2px) scaleY(.94)}}
 .lt:nth-child(3n+2){background:linear-gradient(180deg,#ffe28a,var(--sa) 55%,#ffa300);box-shadow:0 5px 0 var(--sa-deep),0 10px 18px rgba(10,6,40,.35),inset 0 2px 0 rgba(255,255,255,.7);color:var(--ink)}
 .lt:nth-child(3n){background:linear-gradient(180deg,#ff8f7f,var(--co) 55%,#f0412f);box-shadow:0 5px 0 var(--co-deep),0 10px 18px rgba(10,6,40,.35),inset 0 2px 0 rgba(255,255,255,.5)}
 .lt:nth-child(odd){rotate:-4deg}.lt:nth-child(even){rotate:3deg;translate:0 4px}
@@ -738,10 +742,16 @@ const BRAND="PEYVZAN";
 function goHome(){
   const li=Math.min(S.lvl,N-1),t=L();setScene(sceneOf(li),true);show("home");coins();
   $("#logoTiles").innerHTML=[...BRAND].map((c,i)=>`<div class="lt" style="--i:${i}">${c}</div>`).join("");
+  $$("#logoTiles .lt").forEach((el,i)=>el.addEventListener("pointerdown",()=>{el.animate([{transform:"none"},{transform:"translateY(-22px) rotate(-8deg) scale(1.12)"},{transform:"translateY(3px) scaleY(.9)"},{transform:"none"}],{duration:520,easing:"ease-out"});
+    initAudio();if(ok()){marimba([523.25,587.33,659.25,783.99,880,1046.5,1174.66][i%7],now())}}));
   $("#hSub").textContent=t.sub;const sl=$("#lSpin");if(sl)sl.textContent=t.wheelL;
   $("#playBtn").textContent=S.lvl>=N?t.reset.toUpperCase():`${t.lvl.toUpperCase()} ${S.lvl+1}`;
   requestAnimationFrame(renderMap);
 }
+const THUMBS={};
+function thumb(si){if(THUMBS[si])return THUMBS[si];const w=72,d=2,TH=w*2.22,t=document.createElement("canvas");t.width=w*d;t.height=TH*d;const x=t.getContext("2d");x.scale(d,d);SC.draw(x,w,TH,si);
+  const c=document.createElement("canvas");c.width=c.height=w*d;c.getContext("2d").drawImage(t,0,(TH*.5-w*.5)*d,w*d,w*d,0,0,w*d,w*d);return THUMBS[si]=c.toDataURL("image/webp",.85)}
+function greet(){const h=new Date().getHours(),k=h<5?3:h<11?0:h<17?1:h<22?2:3;return ({ku:["Sibeh baş!","Roj baş!","Êvar baş!","Şev baş!"],tr:["Günaydın!","İyi günler!","İyi akşamlar!","İyi geceler!"],en:["Good morning!","Hello!","Good evening!","Good night!"]}[S.lang]||[])[k]||"Roj baş!"}
 function renderMap(){
   const box=$("#map");if(!box)return;const W=box.clientWidth,H=box.clientHeight;if(!W||!H)return;
   const cur=sceneOf(Math.min(S.lvl,N-1)),done=S.lvl>=N,from=Math.max(0,Math.min(cur-2,SCENES.length-6)),ids=[];for(let k=from;k<Math.min(SCENES.length,from+6);k++)ids.push(k);
@@ -749,16 +759,24 @@ function renderMap(){
   let d=`M${pts[0][0]} ${pts[0][1]}`;for(let k=1;k<n;k++){const[a,b]=pts[k-1],[c2,e]=pts[k],m=(b+e)/2;d+=` C${a} ${m} ${c2} ${m} ${c2} ${e}`}
   const ci=ids.indexOf(cur),inLvl=S.lvl%10;
   let o=`<defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe28a"/><stop offset=".5" stop-color="#ffb61e"/><stop offset="1" stop-color="#ffa300"/></linearGradient>
-  <linearGradient id="eg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fe39a"/><stop offset="1" stop-color="#14b871"/></linearGradient></defs>`;
+  <linearGradient id="eg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fe39a"/><stop offset="1" stop-color="#14b871"/></linearGradient>
+  <filter id="gs"><feColorMatrix type="saturate" values=".25"/></filter></defs>`;
   pts.forEach(([x,y],k)=>{const si=ids[k],st=done||si<cur?"done":si===cur?"cur":"lock",left=x<W/2,nm=SCENES[si].n;
     o+=`<g class="mn" data-si="${si}" data-st="${st}">`;
     if(st==="cur"){o+=`<circle cx="${x}" cy="${y}" r="44" fill="#ffd768" opacity=".25"><animate attributeName="r" values="38;48;38" dur="2.4s" repeatCount="indefinite"/></circle>
       <circle cx="${x}" cy="${y+5}" r="33" fill="#c97a00"/><circle cx="${x}" cy="${y}" r="33" fill="url(#mg)" stroke="#fff" stroke-width="4"/>
       <text x="${x}" y="${y+11}" text-anchor="middle" font-family="'Baloo 2'" font-weight="800" font-size="30" fill="#18123f">${si+1}</text>
-      <g transform="translate(${x} ${y-50})"><path d="M0 18C-13 4-13-9 0-9S13 4 0 18Z" fill="#ff5b4a" stroke="#fff" stroke-width="2.5"/><circle cy="-1" r="4.5" fill="#fff"/></g>`}
-    else if(st==="done"){o+=`<circle cx="${x}" cy="${y+4}" r="23" fill="#0a7a4b"/><circle cx="${x}" cy="${y}" r="23" fill="url(#eg)" stroke="#fff" stroke-width="3"/><path d="M${x-9} ${y+1}l6 6 12-13" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`}
-    else{o+=`<circle cx="${x}" cy="${y}" r="21" fill="rgba(18,13,52,.82)" stroke="rgba(255,255,255,.55)" stroke-width="2.5"/><g transform="translate(${x-9} ${y-10}) scale(.75)" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></g>`}
-    const fs=st==="cur"?16:13,tw=nm.length*fs*.56+22,th=st==="cur"?32:26,gx=left?x+(st==="cur"?46:32):x-(st==="cur"?46:32)-tw;
+      ${(()=>{const g=greet(),bw=g.length*9.6+30;return `<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="2.2s" repeatCount="indefinite"/>
+        <g transform="translate(${x} ${y-56})"><path d="M${-bw/2+14} -17H${bw/2-14}a14 14 0 0 1 0 28H8l-8 9-8-9H${-bw/2+14}a14 14 0 0 1 0-28Z" fill="#fffdf7" stroke="#ff5b4a" stroke-width="2.5"/>
+        <text y="3" text-anchor="middle" font-family="'Baloo 2'" font-weight="800" font-size="16" fill="#18123f">${g}</text></g></g>`})()}`}
+    else{const R=st==="done"?26:24,lk=st==="lock";o+=`<clipPath id="nc${si}"><circle cx="${x}" cy="${y}" r="${R}"/></clipPath>
+      <circle cx="${x}" cy="${y+4}" r="${R+3}" fill="rgba(10,6,40,.45)"/>
+      <image href="${thumb(si)}" x="${x-R}" y="${y-R}" width="${R*2}" height="${R*2}" clip-path="url(#nc${si})" ${lk?'filter="url(#gs)"':""}/>
+      ${lk?`<circle cx="${x}" cy="${y}" r="${R}" fill="rgba(18,13,52,.28)"/>`:""}
+      <circle cx="${x}" cy="${y}" r="${R}" fill="none" stroke="${lk?"rgba(255,255,255,.6)":"#fff"}" stroke-width="3"/>
+      <g transform="translate(${x+R*.68} ${y+R*.62})">${lk?`<circle r="10" fill="#18123f" stroke="#fff" stroke-width="2"/><g transform="translate(-6 -7) scale(.5)" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></g>`
+        :`<circle r="10.5" fill="url(#eg)" stroke="#fff" stroke-width="2"/><path d="M-4.5 .5l3 3 6-6.5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`}</g>`}
+    const fs=st==="cur"?16:13,tw=nm.length*fs*.56+22,th=st==="cur"?32:26,gx=left?x+(st==="cur"?46:38):x-(st==="cur"?46:38)-tw;
     o+=`<g transform="translate(${gx} ${y-th/2})"><rect width="${tw}" height="${th}" rx="${th/2}" fill="${st==="lock"?"rgba(18,13,52,.7)":"#fffdf7"}"/>
       <text x="${tw/2}" y="${th/2+fs*.36}" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="${fs}" fill="${st==="lock"?"rgba(255,255,255,.8)":"#18123f"}">${nm}</text>
       ${st==="cur"?`<rect x="11" y="${th-5}" width="${tw-22}" height="3" rx="1.5" fill="#ece6d6"/><rect x="11" y="${th-5}" width="${(tw-22)*inLvl/10}" height="3" rx="1.5" fill="#14b871"/>`:""}</g></g>`});
