@@ -755,11 +755,18 @@ function renderMap(){
   const box=$("#map");if(!box)return;const W=box.clientWidth,H=box.clientHeight;if(!W||!H)return;
   const cur=sceneOf(Math.min(S.lvl,N-1)),done=S.lvl>=N,from=Math.max(0,Math.min(cur-2,SCENES.length-6)),ids=[];for(let k=from;k<Math.min(SCENES.length,from+6);k++)ids.push(k);
   const n=ids.length,pad=34,pts=ids.map((_,k)=>[W*(k%2?.7:.3)+(k%4===1?W*.06:k%4===3?-W*.04:0),H-pad-(H-pad*2)*(k/(n-1))]);
-  let d=`M${pts[0][0]} ${pts[0][1]}`;for(let k=1;k<n;k++){const[a,b]=pts[k-1],[c2,e]=pts[k],m=(b+e)/2;d+=` C${a} ${m} ${c2} ${m} ${c2} ${e}`}
-  const ci=ids.indexOf(cur),inLvl=S.lvl%10;
+  const ci=ids.indexOf(cur),inLvl=S.lvl%10,cl=v=>Math.max(14,Math.min(W-14,v));
+  const seg=k=>{const[a,b]=pts[k-1],[c2,e]=pts[k],sa=a<W/2?-1:1,sc=c2<W/2?-1:1,dy=b-e;return ` C${cl(a+sa*W*.24)} ${b-dy*.38} ${cl(c2+sc*W*.24)} ${e+dy*.38} ${c2} ${e}`};
+  let dA=`M${pts[0][0]} ${pts[0][1]}`,dB="";const sp=done?n-1:Math.max(0,ci);
+  for(let k=1;k<n;k++){if(k<=sp)dA+=seg(k);else{if(!dB)dB=`M${pts[k-1][0]} ${pts[k-1][1]}`;dB+=seg(k)}}
+  const road=(d,on)=>d&&d.includes("C")?`<path d="${d}" fill="none" stroke="rgba(10,6,40,.35)" stroke-width="26" stroke-linecap="round" transform="translate(0 4)"/>
+    <path d="${d}" fill="none" stroke="${on?"#2a1d08":"rgba(24,18,63,.55)"}" stroke-width="22" stroke-linecap="round"/>
+    <path d="${d}" fill="none" stroke="${on?"#c9952e":"rgba(255,255,255,.28)"}" stroke-width="22" stroke-linecap="round" stroke-opacity="${on?.55:1}" stroke-dasharray="0" style="mix-blend-mode:normal" opacity=".35"/>
+    <path d="${d}" fill="none" stroke="${on?"#ffd36b":"#fff"}" stroke-opacity="${on?1:.75}" stroke-width="${on?5:4}" stroke-linecap="round" stroke-dasharray="${on?"10 9":"0.1 12"}"/>`:"";
   let o=`<defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe28a"/><stop offset=".5" stop-color="#ffb61e"/><stop offset="1" stop-color="#ffa300"/></linearGradient>
   <linearGradient id="eg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fe39a"/><stop offset="1" stop-color="#14b871"/></linearGradient>
   <filter id="gs"><feColorMatrix type="saturate" values=".25"/></filter></defs>`;
+  o+=road(dB,false)+road(dA,true);
   pts.forEach(([x,y],k)=>{const si=ids[k],st=done||si<cur?"done":si===cur?"cur":"lock",left=x<W/2,nm=SCENES[si].n;
     o+=`<g class="mn" data-si="${si}" data-st="${st}">`;
     if(st==="cur"){o+=`<circle cx="${x}" cy="${y}" r="44" fill="#ffd768" opacity=".25"><animate attributeName="r" values="38;48;38" dur="2.4s" repeatCount="indefinite"/></circle>
